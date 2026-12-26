@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="url-container">
+        <h1>URL Shortener</h1>
+        <div class="url-form">
+            <form id="shorten-form" method="post" action="/shorten" >
+                <div class="inputs">
+                    <label for="url">Enter URL: </label>
+                    <input type="url" id="url" name="url" required>
+                </div>
+                <div class="inputs">
+                    <label for="short">Enter shortCode: </label>
+                    <input type="text" id="short" name="short" optional >
+                </div>
+                <button type="submit">Shorten</button>
+            </form>
+        </div>
+        <h2>Shortened URLs</h2>
+        <ul id="shortened-urls"></ul>
+    </div>
+</body>
+<script>
+        // to get all shortened links from backend
+        const fetchShortendURL=async()=>{
+            const res=await fetch("/links");//sends get request to server
+            const links =await res.json();//res into JS object
+            console.log("links",links);
+            const list=document.getElementById("shortened-urls");
+            list.innerHTML="";//clears old data
+            for(const[short,url]of Object.entries(links)){//loop through Js object
+                const li=document.createElement('li')//create li item
+                const truncatedURL=url.length>=30 ?`${url.slice(0,30)}...`:url;//shorten long URLs for display
+                li.innerHTML=`<a href="/${short}" target="_blank">${window.location.origin}/${short}</a> - ${truncatedURL}`
+                list.appendChild(li)//adds item to UI
+            }
+        }
+        document.getElementById('shorten-form').addEventListener('submit',async(event)=>{
+            event.preventDefault();//stop page reload
+            const formData=new FormData(event.target);//collects form inputs
+            const url=formData.get('url');//get values from inputs field
+            const short=formData.get('short')
+            console.log(url,short)
+            //sends Data to backend
+            try {
+                //calls POST method 
+               const res= await fetch("/shorten",{
+                method:"POST",//HTTP method
+                headers:{"Content-Type":"application/json"},//sending JSON file
+                body:JSON.stringify({url,short})//data->JSON string
+               });
+               //handle response
+               if(res.ok){//if status=200(success)
+                fetchShortendURL();//reloadds list
+                alert("form submitted successfully")
+                event.target.reset();//clears form inputs
+               }else{
+                const errorMessage=await res.text();//if error,get error from backend
+                console.log(errorMessage)
+                alert(errorMessage)
+               }
+            } catch (error) {//handles network error
+                console.log(error)
+            }
+        })
+        fetchShortendURL()//Runs when page loads ,So all saved links show immediately
+    </script>
+</html>

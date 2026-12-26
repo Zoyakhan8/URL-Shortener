@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Center full page */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+/* Card container */
+.url-container,.container-404 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 350px;
+    padding: 2rem;
+    background-color: #fff5e8;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Form text */
+.url-form {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Inputs */
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#url {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+#short {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Button styling */
+button {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color:#65202d;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    width: 8rem;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* Button hover */
+button:hover {
+    background-color:#994352;
+}
+/* 404 error css */
+.head-404{
+    color:#65202d;
+}
+.subhead-404 {
+    margin-bottom: 20px;
+    color: #65202d;
+}
+
+.redirect{
+    text-decoration: none;
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color:#65202d;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    align-self:center ;
+    max-width: 50vw;
+    font-family: 'Times New Roman', Times, serif;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.redirect:hover {
+    background: #994352;
+}
