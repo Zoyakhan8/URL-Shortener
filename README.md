@@ -1,4 +1,4 @@
-# Mini Task #16 – URL Shortener
+# Mini Task #1 – URL Shortener
 
 A lightweight URL Shortener application developed using **Node.js, Express.js, and EJS**. The application converts lengthy URLs into compact, shareable links and redirects users to their original destinations.
 
